@@ -324,6 +324,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-d);outline-o
  .portrait-content b{font-size:11px}
  .portrait-content svg{width:18px;height:18px}
 }
+/* Smartphone polish: phrase-aware line breaks, readable labels, no covered content. */
+@supports (word-break:auto-phrase){body{word-break:auto-phrase}}
+body{line-break:strict}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.line-float{transition:opacity .2s,transform .2s,visibility .2s}
+.line-float.is-hidden{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
+@media(max-width:900px){
+ .menu-btn{width:44px;height:44px;margin-right:-8px;display:flex;align-items:center;justify-content:center;line-height:1}
+ .nav.open ul{box-shadow:0 12px 24px #3a2e2614;padding:8px 20px 16px;gap:0}
+ .nav.open ul a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+ .nav.open ul li:last-child a{border-bottom:0}
+}
+@media(max-width:600px){
+ .room h4{font-size:clamp(13px,3.8vw,15px);line-height:1.5}
+ .steps{grid-template-columns:1fr;gap:10px}
+ .steps li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;padding:16px 18px}
+ .steps li::before{grid-row:1}
+ .steps h4{margin:0}
+ .steps p{grid-column:1/-1;margin-top:4px}
+ .foot td:first-child{width:8.5em}
+ .options li{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -426,9 +448,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-d);outline-o
     <h2 class="sec">ペットホテル・一時預かり</h2>
     <p class="lead">小型犬10kg以下の1泊料金です。ワンちゃんの性格や過ごし方に合わせてお部屋を選べます。</p>
     <div class="rooms">
-      <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>タワールーム</h4><div class="p">¥6,600<small> /泊</small></div></div></div>
-      <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>スタンダードルーム</h4><div class="p">¥9,900<small> /泊</small></div></div></div>
-      <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>デラックスルーム</h4><div class="p">¥13,200<small> /泊</small></div></div></div>
+      <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>タワー<wbr>ルーム</h4><div class="p">¥6,600<small> /泊</small></div></div></div>
+      <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>スタンダード<wbr>ルーム</h4><div class="p">¥9,900<small> /泊</small></div></div></div>
+      <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>デラックス<wbr>ルーム</h4><div class="p">¥13,200<small> /泊</small></div></div></div>
       <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>ケージレス</h4><div class="p">¥15,400<small> /泊</small></div></div></div>
     </div>
     <p class="note-s">夜間スタッフはケージレスのみ常駐しています。ケージレス以外で夜間スタッフをご希望の場合は別途料金が発生いたします。</p>
@@ -596,6 +618,17 @@ function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expand
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 document.querySelectorAll('.nav ul a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();menu.focus()}});
+// Hide the floating LINE button while another LINE button is already on screen.
+const lineFloat=document.querySelector('.line-float');
+if(lineFloat&&'IntersectionObserver' in window){
+  const visible=new Set();
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));
+    lineFloat.classList.toggle('is-hidden',visible.size>0);
+  });
+  document.querySelectorAll('.hero-ctas,.hero .info,.reserve').forEach(el=>io.observe(el));
+}
 </script>
+<script src="assets/vendor/budoux-ja-phrases.js"></script>
 </body>
 </html>

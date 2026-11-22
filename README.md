@@ -24,3 +24,5 @@
 `biscuit-site-backup.zip` と `WordPress.2026-11-12.xml` は元資料です。`main` への反映後、Cloudflare Pages の自動デプロイ結果を確認してください。
 
 丸い見出しと本文のフォントは `assets/fonts/` から配信します。元デザインと同じフォントを使用し、外部のフォントサービスへの接続は不要です。ライセンスと出典は同ディレクトリを参照してください。
+
+スマートフォンで日本語が単語の途中で改行されないよう、`assets/vendor/budoux-ja-phrases.js`（BudouX、Apache-2.0）を読み込んでいます。作り直し方は `assets/vendor/README.md` を参照してください。
