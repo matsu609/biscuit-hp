@@ -134,6 +134,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
 .room{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .room .ph{aspect-ratio:1/1}
+.room-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .room .body{padding:16px 18px 20px}
 .room h4{font-family:"Zen Maru Gothic";font-size:17px}
 .room .p{font-family:"Zen Maru Gothic";font-weight:900;color:var(--accent-d);font-size:24px}
@@ -448,7 +449,7 @@ body{line-break:strict}
     <h2 class="sec">ペットホテル・一時預かり</h2>
     <p class="lead">小型犬10kg以下の1泊料金です。ワンちゃんの性格や過ごし方に合わせてお部屋を選べます。</p>
     <div class="rooms">
-      <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>タワー<wbr>ルーム</h4><div class="p">¥6,600<small> /泊</small></div></div></div>
+      <div class="room"><img class="room-photo" src="assets/service-hotel-real.webp" alt="タワールームの3段に並んだ個別ケージ" width="1400" height="1051" loading="lazy" decoding="async"><div class="body"><h4>タワー<wbr>ルーム</h4><div class="p">¥6,600<small> /泊</small></div></div></div>
       <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>スタンダード<wbr>ルーム</h4><div class="p">¥9,900<small> /泊</small></div></div></div>
       <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>デラックス<wbr>ルーム</h4><div class="p">¥13,200<small> /泊</small></div></div></div>
       <div class="room"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>写真準備中</b>お部屋の写真（撮影予定）</div><div class="body"><h4>ケージレス</h4><div class="p">¥15,400<small> /泊</small></div></div></div>
