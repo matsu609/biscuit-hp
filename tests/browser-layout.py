@@ -1,4 +1,4 @@
-"""Check unbroken step labels and a circular portrait placeholder across viewport sizes."""
+"""Check unbroken step labels and the circular hero photo across viewport sizes."""
 from pathlib import Path
 import os
 os.chdir(Path(__file__).resolve().parents[1])
@@ -16,7 +16,7 @@ with sync_playwright() as p:
   for word in page.locator('.step-word').all():
    assert word.evaluate('(e)=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+1')
    assert word.evaluate('(e)=>e.getBoundingClientRect().right<=e.closest("li").getBoundingClientRect().right-8')
-  assert page.locator('.portrait-content').evaluate('(e)=>e.scrollHeight<=e.clientHeight')
+  assert page.locator('.hero-photo .sub').evaluate('image => image.decode().then(() => image.naturalWidth > 0)')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');assert not errors
   if width in [320,390,1440]:
    page.locator('.hero-photo').screenshot(path=f'/tmp/biscuit-circle-fixed-{width}.png');page.locator('.steps').screenshot(path=f'/tmp/biscuit-steps-fixed-{width}.png')

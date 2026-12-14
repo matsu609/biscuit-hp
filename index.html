@@ -79,7 +79,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero-photo{position:relative}
 .hero-photo .main{aspect-ratio:5/4;border-radius:28px}
-.hero-photo .sub{position:absolute;left:-28px;bottom:-28px;width:42%;aspect-ratio:1/1;border-radius:50%;border:6px solid #fff}
+.hero-photo .sub{position:absolute;left:-28px;bottom:-28px;width:42%;height:auto;aspect-ratio:1/1;border-radius:50%;border:6px solid #fff;object-fit:cover;object-position:65% center}
 
 .info{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:#fff}
 .info div{padding:18px 20px;border-right:1px solid var(--line)}
@@ -147,14 +147,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .hotel-info td:last-child{text-align:right;font-weight:700}
 
 /* gallery */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:14px;margin-top:36px}
+.gallery [hidden]{display:none}
 .gallery .ph{aspect-ratio:1/1;border-radius:14px}
 .ba{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ba .ph{aspect-ratio:1/1}
 
 /* staff */
 .staff{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;margin-top:36px}
-.staff .ph{aspect-ratio:4/5;border-radius:24px}
+.staff-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:38% center;border-radius:24px}
 .staff .role{font-size:13px;color:var(--accent);font-weight:700}
 .staff h3{font-family:"Zen Maru Gothic";font-size:26px;margin-bottom:14px}
 .staff .msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;color:var(--muted);font-size:15px}
@@ -215,7 +216,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:40px 0;fo
   .menus,.options,.reviews{grid-template-columns:1fr}
   .rooms,.steps{grid-template-columns:1fr 1fr}
   .gallery{grid-template-columns:1fr 1fr}
-  .staff .ph{aspect-ratio:4/3}
+  .staff-photo{aspect-ratio:4/3}
   .points{grid-template-columns:1fr}
   .bring ul{grid-template-columns:1fr}
   .ptable{font-size:14px}
@@ -311,18 +312,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-d);outline-o
  .context-photo figcaption{padding:10px 14px;font-size:12px}
  .arrival-photos .context-photo img{aspect-ratio:4/3}
 }
-/* Keep step labels intact and isolate portrait text from circle sizing. */
+/* Keep step labels intact. */
 .step-word{display:inline-block;white-space:nowrap}
-.hero-photo .sub{padding:0;min-width:0;min-height:0}
-.portrait-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;line-height:1.5}
-.portrait-content svg{width:24px;height:24px;flex-shrink:0}
 @media(max-width:600px){
  .steps{gap:12px}
  .steps li{padding:20px 12px}
  .steps h4{font-size:clamp(15px,4.6vw,18px)}
- .portrait-content{padding:6px;gap:2px;font-size:10px;line-height:1.35}
- .portrait-content b{font-size:11px}
- .portrait-content svg{width:18px;height:18px}
 }
 /* Smartphone polish: phrase-aware line breaks, readable labels, no covered content. */
 @supports (word-break:auto-phrase){body{word-break:auto-phrase}}
@@ -388,7 +383,7 @@ body{line-break:strict}
       </div>
       <div class="hero-photo">
         <div class="main hero-image"><img src="assets/hero-toy-poodle.jpg" alt="ふんわりとカットされたトイ・プードル" width="1108" height="1477" fetchpriority="high" decoding="async"></div>
-        <div class="ph sub"><div class="portrait-content"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定</b><span>スタッフと<br>ワンちゃん</span></div></div>
+        <img class="sub" src="assets/salon-shampoo.webp" alt="シャンプーを受けるワンちゃんとスタッフの手元" width="1400" height="1050" decoding="async">
       </div>
     </div>
     <dl class="info">
@@ -471,13 +466,13 @@ body{line-break:strict}
     <div class="gallery">
       <figure class="gallery-entry"><a href="assets/gallery-poodle-teddy.jpg" target="_blank" rel="noopener noreferrer" aria-label="トイ・プードルの写真を大きく見る"><img src="assets/gallery-poodle-teddy.jpg" alt="トイ・プードルの仕上がり" width="1108" height="1477" loading="lazy" decoding="async"></a><figcaption><strong>トイ・プードル</strong></figcaption></figure>
       <figure class="gallery-entry"><a href="assets/gallery-poodle-afro.jpg" target="_blank" rel="noopener noreferrer" aria-label="トイ・プードルの写真を大きく見る"><img src="assets/gallery-poodle-afro.jpg" alt="トイ・プードルの仕上がり" width="1108" height="1477" loading="lazy" decoding="async"></a><figcaption><strong>トイ・プードル</strong></figcaption></figure>
-      <div class="ba"><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>Before<span class="cap">before</span></div><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>After<span class="cap">after</span></div></div>
+      <div class="ba" hidden><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>Before<span class="cap">before</span></div><div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>After<span class="cap">after</span></div></div>
 
-      <div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>シーズー<span class="cap">シーズー</span></div>
-      <div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>マルチーズ<span class="cap">マルチーズ</span></div>
-      <div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>チワワ<span class="cap">チワワ</span></div>
-      <div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>ダックス<span class="cap">ダックス</span></div>
-      <div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>シュナウザー<span class="cap">シュナウザー</span></div>
+      <div class="ph" hidden><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>シーズー<span class="cap">シーズー</span></div>
+      <div class="ph" hidden><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>マルチーズ<span class="cap">マルチーズ</span></div>
+      <div class="ph" hidden><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>チワワ<span class="cap">チワワ</span></div>
+      <div class="ph" hidden><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>ダックス<span class="cap">ダックス</span></div>
+      <div class="ph" hidden><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定・写真準備中</b>シュナウザー<span class="cap">シュナウザー</span></div>
     </div>
   </div>
 </section>
@@ -489,7 +484,7 @@ body{line-break:strict}
     <div class="eyebrow">staff</div>
     <h2 class="sec">スタッフ紹介</h2>
     <div class="staff">
-      <div class="ph"><svg aria-hidden="true"><use href="#cam"/></svg><b>撮影予定</b>スタッフとワンちゃんの写真</div>
+      <img class="staff-photo" src="assets/service-grooming-real.webp" alt="ワンちゃんの顔まわりをカットするトリマーの手元" width="1400" height="933" loading="lazy" decoding="async">
       <div>
         <div class="role">動物取扱責任者</div>
         <h3>林 裕子</h3>
