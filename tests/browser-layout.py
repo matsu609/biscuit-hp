@@ -38,16 +38,24 @@ with sync_playwright() as p:
   center_photo=reel.locator('img').nth(1).bounding_box()
   assert abs((frame['x']+frame['width']/2)-(center_photo['x']+center_photo['width']/2))<1, center_photo
   if width == 390:
+   accents=page.locator('.hero-accents')
+   assert accents.locator('img').count() == 2
+   assert accents.locator('img').evaluate_all('images => Promise.all(images.map(image => image.decode())).then(() => images.every(image => image.naturalWidth > 0))')
+   assert accents.locator('img').first.evaluate('image => getComputedStyle(image).animationName') == 'hero-accent-in'
    toggle=page.get_by_role('button',name='写真の動きを一時停止')
    toggle.click()
    assert reel.evaluate('element => getComputedStyle(element).animationPlayState') == 'paused'
+   assert accents.locator('img').first.evaluate('image => getComputedStyle(image).animationPlayState') == 'paused'
    page.get_by_role('button',name='写真の動きを再生').click()
    assert reel.evaluate('element => getComputedStyle(element).animationPlayState') == 'running'
+   page.evaluate("window.scrollTo({top:200,behavior:'instant'})")
+   page.wait_for_function("document.getElementById('hero-accents').style.getPropertyValue('--hero-scroll-offset') === '-14px'")
   for word in page.locator('.step-word').all():
    assert word.evaluate('(e)=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+1')
    assert word.evaluate('(e)=>e.getBoundingClientRect().right<=e.closest("li").getBoundingClientRect().right-8')
   page.emulate_media(reduced_motion='reduce')
   assert reel.evaluate('element => getComputedStyle(element).animationName') == 'none'
+  assert page.locator('.hero-accent').first.evaluate('image => getComputedStyle(image).animationName') == 'none'
   assert not page.locator('.hero-reel-toggle').is_visible()
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');assert not errors
   if width in [320,390,1440]:
