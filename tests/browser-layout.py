@@ -40,9 +40,11 @@ with sync_playwright() as p:
   if width == 390:
    accents=page.locator('.hero-accents')
    assert accents.locator('img').count() == 2
+   assert accents.locator('img').evaluate_all("images => images.map(image => image.getAttribute('src'))") == ['assets/hero-bath-closeup.webp','assets/hero-salon-evening.webp']
    assert accents.locator('img').evaluate_all('images => Promise.all(images.map(image => image.decode())).then(() => images.every(image => image.naturalWidth > 0))')
    assert accents.locator('img').first.evaluate('image => getComputedStyle(image).animationName') == 'hero-accent-in'
    toggle=page.get_by_role('button',name='写真の動きを一時停止')
+   assert toggle.inner_text() == ''
    toggle.click()
    assert reel.evaluate('element => getComputedStyle(element).animationPlayState') == 'paused'
    assert accents.locator('img').first.evaluate('image => getComputedStyle(image).animationPlayState') == 'paused'

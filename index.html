@@ -85,11 +85,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .hero-reel img:first-child{object-position:center 24%}
 .hero-reel img:nth-child(2){object-position:center 59%}
 .hero-reel img:last-child{object-position:37% center}
-.hero-reel-toggle{display:none;position:absolute;right:10px;bottom:7px;z-index:2;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff;color:var(--ink);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.hero-reel-toggle{display:none;position:absolute;inset:0;z-index:2;border:0;border-radius:inherit;background:transparent;cursor:pointer}
+.hero-reel-toggle:focus-visible{outline-offset:-5px}
 .hero-accents{position:absolute;inset:0;pointer-events:none}
 .hero-accent{position:absolute;display:block;height:auto;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 22px #3a2e2630;transform:rotate(var(--tilt))}
-.hero-accent-round{left:0;bottom:-5%;width:28%;aspect-ratio:1;border-radius:50%;object-position:center 22%;--tilt:-7deg;--entry-x:24px;--entry-delay:.16s}
-.hero-accent-arch{right:0;top:1%;width:24%;aspect-ratio:4/5;border-radius:50% 50% 16px 16px / 34% 34% 16px 16px;object-position:68% center;--tilt:8deg;--entry-x:-24px;--entry-delay:.42s}
+.hero-accent-round{left:0;bottom:-5%;width:28%;aspect-ratio:1;border-radius:50%;object-position:62% center;--tilt:-7deg;--entry-x:24px;--entry-delay:.16s}
+.hero-accent-arch{right:0;top:1%;width:24%;aspect-ratio:4/5;border-radius:50% 50% 16px 16px / 34% 34% 16px 16px;object-position:center 59%;--tilt:8deg;--entry-x:-24px;--entry-delay:.42s}
 @media(prefers-reduced-motion:no-preference){
   .hero-photo.is-ready .hero-reel{animation:hero-reel-scroll 30s linear infinite}
   .hero-photo.is-ready .hero-reel-toggle{display:block}
@@ -409,10 +410,10 @@ body{line-break:strict}
           </div>
         </div>
         <div class="hero-accents" aria-hidden="true" id="hero-accents">
-          <img class="hero-accent hero-accent-round" src="assets/hero-toy-poodle.jpg" alt="" width="1108" height="1477" decoding="async">
-          <img class="hero-accent hero-accent-arch" src="assets/salon-shampoo.webp" alt="" width="1400" height="1050" decoding="async">
+          <img class="hero-accent hero-accent-round" src="assets/hero-bath-closeup.webp" alt="" width="640" height="427" decoding="async">
+          <img class="hero-accent hero-accent-arch" src="assets/hero-salon-evening.webp" alt="" width="510" height="680" decoding="async">
         </div>
-        <button class="hero-reel-toggle" type="button" aria-controls="hero-reel hero-accents" aria-label="写真の動きを一時停止">一時停止</button>
+        <button class="hero-reel-toggle" type="button" aria-controls="hero-reel hero-accents" aria-label="写真の動きを一時停止"></button>
       </div>
     </div>
     <dl class="info">
@@ -667,7 +668,6 @@ repeatedPhotos.querySelectorAll('img').forEach(image=>{
 heroReel.append(repeatedPhotos);
 heroReelToggle.addEventListener('click',()=>{
   const paused=heroPhoto.classList.toggle('is-paused');
-  heroReelToggle.textContent=paused?'再生':'一時停止';
   heroReelToggle.setAttribute('aria-label',paused?'写真の動きを再生':'写真の動きを一時停止');
   if(paused){
     cancelAnimationFrame(heroScrollFrame);
