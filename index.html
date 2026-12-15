@@ -166,12 +166,44 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .ba .ph{aspect-ratio:1/1}
 
 /* staff */
-.staff{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;margin-top:36px}
-.staff-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:38% center;border-radius:24px}
-.staff .role{font-size:13px;color:var(--accent);font-weight:700}
-.staff h3{font-family:"Zen Maru Gothic";font-size:26px;margin-bottom:14px}
-.points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
-.points div{background:var(--accent-l);border-radius:12px;padding:14px;font-size:13px;font-weight:700;text-align:center;color:var(--accent-d)}
+.staff-card{position:relative;margin-top:36px;background:#fff;border-radius:36px;padding:48px;box-shadow:0 20px 48px rgba(169,109,51,.10);overflow:hidden}
+.staff-card::before{content:"";position:absolute;inset:12px;border:2px dashed #ecdcc9;border-radius:28px;pointer-events:none}
+.staff{position:relative;z-index:1;display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+.staff-card .paw{position:absolute;width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23c98a4b'%3E%3Cellipse cx='32' cy='43' rx='14' ry='12'/%3E%3Ccircle cx='13' cy='27' r='6.5'/%3E%3Ccircle cx='24' cy='14' r='6.5'/%3E%3Ccircle cx='40' cy='14' r='6.5'/%3E%3Ccircle cx='51' cy='27' r='6.5'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.16;pointer-events:none}
+.staff-card .paw-1{top:26px;right:42px;transform:rotate(18deg)}
+.staff-card .paw-2{top:74px;right:96px;width:30px;height:30px;transform:rotate(-12deg);opacity:.11}
+.staff-card .paw-3{bottom:28px;left:42%;width:34px;height:34px;transform:rotate(-24deg);opacity:.12}
+.staff-figure{position:relative;margin:8px}
+.staff-figure::before{content:"";position:absolute;inset:0;background:var(--accent-l);border-radius:44% 56% 52% 48%/48% 42% 58% 52%;transform:translate(14px,16px) rotate(-5deg)}
+.staff-figure::after{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(-5deg);background:repeating-linear-gradient(45deg,rgba(201,138,75,.30) 0 6px,rgba(246,235,223,.85) 6px 12px);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.staff-photo{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:38% center;border-radius:28px;border:6px solid #fff;box-shadow:0 12px 28px rgba(58,46,38,.14);transform:rotate(-2deg)}
+.staff-sticker{position:absolute;right:-14px;bottom:-10px;z-index:2;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;border:4px solid #fff;box-shadow:0 8px 18px rgba(169,109,51,.28);transform:rotate(10deg)}
+.staff-sticker svg{width:28px;height:28px}
+.staff .role{display:inline-flex;align-items:center;gap:6px;background:var(--accent-l);color:var(--accent-d);font-size:13px;font-weight:700;border-radius:999px;padding:5px 14px 5px 10px}
+.staff .role::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23c98a4b'%3E%3Cellipse cx='32' cy='43' rx='14' ry='12'/%3E%3Ccircle cx='13' cy='27' r='6.5'/%3E%3Ccircle cx='24' cy='14' r='6.5'/%3E%3Ccircle cx='40' cy='14' r='6.5'/%3E%3Ccircle cx='51' cy='27' r='6.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.staff h3{font-family:"Zen Maru Gothic";font-size:32px;font-weight:900;letter-spacing:.08em;margin:14px 0 4px}
+.staff h3 span{display:inline-block;padding-bottom:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M3 7 Q13 1 23 7 T43 7 T63 7 T83 7 T103 7 T117 7' fill='none' stroke='%23e3b98c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/120px 12px repeat-x}
+.points{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+.points>div{position:relative;background:radial-gradient(#f0e2d1 1.2px,transparent 1.6px) 0 0/16px 16px,var(--soft);border-radius:22px;padding:40px 22px 22px;color:var(--ink)}
+.points .point-icon{position:absolute;top:-22px;left:22px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--accent);border:2px solid var(--accent-l);box-shadow:0 6px 14px rgba(169,109,51,.15)}
+.points .point-icon svg{width:24px;height:24px}
+.points h4{font-family:"Zen Maru Gothic";font-size:17px;font-weight:900;color:var(--accent-d);margin-bottom:8px}
+.points p{font-size:14px;font-weight:500;line-height:1.9;color:#5a4d44}
+@media (prefers-reduced-motion:no-preference){
+  .staff-sticker{animation:staff-bob 3.2s ease-in-out infinite}
+  @keyframes staff-bob{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(4deg) translateY(-5px)}}
+}
+@media (max-width:900px){
+  .staff-card{padding:36px 22px 28px;border-radius:28px}
+  .staff-card::before{inset:8px;border-radius:22px}
+  .staff{grid-template-columns:1fr;gap:28px}
+  .staff-figure{margin:8px 10px 4px}
+  .staff-photo{aspect-ratio:4/3}
+  .staff-card .paw-1{top:auto;bottom:18px;right:20px}
+  .staff-card .paw-2,.staff-card .paw-3{display:none}
+  .staff h3{font-size:28px}
+  .points{grid-template-columns:1fr;gap:34px;margin-top:34px}
+}
 
 /* first time */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;list-style:none;counter-reset:s}
@@ -226,8 +258,6 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:40px 0;fo
   .menus,.options,.reviews{grid-template-columns:1fr}
   .rooms,.steps{grid-template-columns:1fr 1fr}
   .gallery{grid-template-columns:1fr 1fr}
-  .staff-photo{aspect-ratio:4/3}
-  .points{grid-template-columns:1fr}
   .bring ul{grid-template-columns:1fr}
   .ptable{font-size:14px}
   .ptable th,.ptable td{padding:11px 12px}
@@ -245,7 +275,6 @@ section.soft{background:var(--soft)}
 .ptable tbody th{font-weight:500;overflow-wrap:anywhere}
 .options li{gap:12px;align-items:start}.options li span:last-child{flex:0 0 48%;text-align:right}
 .hotel-info td{vertical-align:top}.info dd{font-size:14px}
-.points h4{font-size:14px;margin-bottom:8px}.points p{font-weight:500;text-align:left;line-height:1.8}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent-d);outline-offset:4px}
 .skip{position:absolute;left:8px;top:-100px;background:white;padding:12px;z-index:100}.skip:focus{top:8px}
 @media(max-width:600px){.ptable th,.ptable td{padding:11px 7px;font-size:12px}.ptable th:first-child{width:44%}.room .body{padding:16px 12px}.room .p{font-size:22px}.access dl{grid-template-columns:85px 1fr}.foot table{table-layout:fixed;width:100%;overflow-wrap:anywhere}.foot td:first-child{width:95px;white-space:normal}.info div{padding:14px 12px}.hotel-info td{font-size:13px}}
@@ -495,14 +524,20 @@ body{line-break:strict}
   <div class="wrap">
     <div class="eyebrow">staff</div>
     <h2 class="sec">スタッフ紹介</h2>
-    <div class="staff">
-      <img class="staff-photo" src="assets/service-grooming-real.webp" alt="ワンちゃんの顔まわりをカットするトリマーの手元" width="1400" height="933" loading="lazy" decoding="async">
-      <div>
-        <div class="role">動物取扱責任者</div>
-        <h3>林 裕子</h3>
-        <div class="points">
-          <div><h4>その子に似合うカット</h4><p>お迎えのときに「うちの子、かわいくなったね」と喜んでいただけたら、私たちもうれしいです。お顔まわりや全体のバランスを見ながら、その子に似合うカットに仕上げています。</p></div>
-          <div><h4>お手入れ中のワンちゃんへ</h4><p>シャンプーやカットの間も、ワンちゃんには少しでも落ち着いて過ごしてもらいたいと思っています。動物病院などでワンちゃんと接してきた経験は、日々のお手入れにも活きています。</p></div>
+    <div class="staff-card">
+      <span class="paw paw-1" aria-hidden="true"></span><span class="paw paw-2" aria-hidden="true"></span><span class="paw paw-3" aria-hidden="true"></span>
+      <div class="staff">
+        <figure class="staff-figure">
+          <img class="staff-photo" src="assets/service-grooming-real.webp" alt="ワンちゃんの顔まわりをカットするトリマーの手元" width="1400" height="933" loading="lazy" decoding="async">
+          <span class="staff-sticker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
+        </figure>
+        <div>
+          <div class="role">動物取扱責任者</div>
+          <h3><span>林 裕子</span></h3>
+          <div class="points">
+            <div><span class="point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><h4>その子に似合うカット</h4><p>お迎えのときに「うちの子、かわいくなったね」と喜んでいただけたら、私たちもうれしいです。お顔まわりや全体のバランスを見ながら、その子に似合うカットに仕上げています。</p></div>
+            <div><span class="point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span><h4>お手入れ中のワンちゃんへ</h4><p>シャンプーやカットの間も、ワンちゃんには少しでも落ち着いて過ごしてもらいたいと思っています。動物病院などでワンちゃんと接してきた経験は、日々のお手入れにも活きています。</p></div>
+          </div>
         </div>
       </div>
     </div>
