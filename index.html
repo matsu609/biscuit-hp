@@ -376,6 +376,49 @@ body{line-break:strict}
  .foot td:first-child{width:8.5em}
  .options li{font-size:13px}
 }
+
+/* ===== Cute decorations: gallery / first time / reviews ===== */
+/* gallery: polaroid */
+.gallery{gap:28px;margin-top:44px}
+.gallery-entry{position:relative;overflow:visible;border:0;border-radius:6px;padding:12px 12px 0;background:#fff;box-shadow:0 12px 28px rgba(58,46,38,.13);transform:rotate(-2.2deg);transition:transform .3s ease,box-shadow .3s ease}
+.gallery-entry:nth-child(even){transform:rotate(2deg) translateY(10px)}
+.gallery-entry::before{content:"";position:absolute;z-index:2;top:-11px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(45deg,rgba(201,138,75,.30) 0 6px,rgba(246,235,223,.88) 6px 12px);border-radius:3px}
+.gallery-entry:nth-child(even)::before{transform:translateX(-50%) rotate(5deg)}
+.gallery-entry a{border-radius:3px;overflow:hidden}
+.gallery-entry figcaption{text-align:center;padding:12px 8px 14px}
+.gallery-entry strong{font-family:"Zen Maru Gothic";font-weight:700;color:var(--accent-d)}
+.gallery-entry strong::after{content:"";display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23c98a4b'%3E%3Cellipse cx='32' cy='43' rx='14' ry='12'/%3E%3Ccircle cx='13' cy='27' r='6.5'/%3E%3Ccircle cx='24' cy='14' r='6.5'/%3E%3Ccircle cx='40' cy='14' r='6.5'/%3E%3Ccircle cx='51' cy='27' r='6.5'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.7}
+@media (hover:hover){.gallery-entry:hover{transform:rotate(0) translateY(-4px);box-shadow:0 18px 36px rgba(58,46,38,.18)}}
+@media(max-width:600px){.gallery{gap:20px}.gallery-entry{padding:8px 8px 0}.gallery-entry::before{width:60px;height:18px;top:-8px}}
+
+/* first time: step cards linked by paw prints */
+.steps{gap:28px}
+.steps li{border:2px dashed #ecdcc9;border-radius:24px;background:radial-gradient(#f3e6d6 1.1px,transparent 1.5px) 0 0/16px 16px,#fff}
+.steps li::before{display:inline-block;justify-self:start;align-self:center;background:var(--accent);color:#fff;font-size:12px;letter-spacing:.08em;line-height:1;border-radius:999px;padding:6px 12px 7px;box-shadow:0 4px 10px rgba(169,109,51,.22)}
+.steps h4{margin-top:10px}
+.steps li::after{content:"";position:absolute;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23c98a4b'%3E%3Cellipse cx='32' cy='43' rx='14' ry='12'/%3E%3Ccircle cx='13' cy='27' r='6.5'/%3E%3Ccircle cx='24' cy='14' r='6.5'/%3E%3Ccircle cx='40' cy='14' r='6.5'/%3E%3Ccircle cx='51' cy='27' r='6.5'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.45;pointer-events:none}
+.steps li:last-child::after{display:none}
+@media(min-width:901px){.steps li::after{top:50%;right:-27px;transform:translateY(-50%) rotate(90deg)}}
+@media(min-width:601px) and (max-width:900px){.steps li::after{display:none}}
+@media(max-width:600px){
+ .steps{gap:26px}
+ .steps h4{margin:0}
+ .steps li::after{left:50%;bottom:-26px;width:20px;height:20px;transform:translateX(-50%) rotate(180deg)}
+}
+.bring{border:2px dashed #ecdcc9;border-radius:24px}
+.bring h4::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23c98a4b'%3E%3Cellipse cx='32' cy='43' rx='14' ry='12'/%3E%3Ccircle cx='13' cy='27' r='6.5'/%3E%3Ccircle cx='24' cy='14' r='6.5'/%3E%3Ccircle cx='40' cy='14' r='6.5'/%3E%3Ccircle cx='51' cy='27' r='6.5'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* reviews: speech bubbles */
+.reviews{gap:26px}
+.review{position:relative;overflow:visible;border:0;border-radius:26px;padding:28px 26px 22px;margin-bottom:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23efdcc6'%3E%3Cellipse cx='32' cy='43' rx='14' ry='12'/%3E%3Ccircle cx='13' cy='27' r='6.5'/%3E%3Ccircle cx='24' cy='14' r='6.5'/%3E%3Ccircle cx='40' cy='14' r='6.5'/%3E%3Ccircle cx='51' cy='27' r='6.5'/%3E%3C/svg%3E") right 18px bottom 18px/54px no-repeat,#fff;box-shadow:0 14px 32px rgba(169,109,51,.10)}
+.review::before{content:"\201C";position:absolute;top:-6px;right:18px;font-family:"Zen Maru Gothic",serif;font-weight:900;font-size:84px;line-height:1;color:var(--accent-l);pointer-events:none}
+.review::after{content:"";position:absolute;left:36px;bottom:-12px;width:26px;height:26px;background:#fff;border-radius:0 0 8px 0;transform:rotate(45deg);box-shadow:8px 8px 14px rgba(169,109,51,.06)}
+.review .stars{align-self:flex-start;background:#fff6e3;border-radius:999px;padding:3px 12px 4px;font-size:15px;margin-bottom:14px}
+.review blockquote{position:relative;z-index:1}
+.review-author{position:relative;padding-left:46px;border-top:2px dotted var(--line)}
+.review-author::before{content:"";position:absolute;left:0;top:16px;width:36px;height:36px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23c98a4b'%3E%3Cellipse cx='32' cy='43' rx='14' ry='12'/%3E%3Ccircle cx='13' cy='27' r='6.5'/%3E%3Ccircle cx='24' cy='14' r='6.5'/%3E%3Ccircle cx='40' cy='14' r='6.5'/%3E%3Ccircle cx='51' cy='27' r='6.5'/%3E%3C/svg%3E") center/18px no-repeat,var(--accent-l)}
+@media(min-width:901px){.review:nth-child(2){transform:translateY(14px)}}
+.review-cta{margin-top:30px}
 </style>
 </head>
 <body>
